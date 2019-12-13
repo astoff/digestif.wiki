@@ -58,7 +58,7 @@ document and get a docstring for the item at position 8 is as follows.
 ```lua
 my_files:put("foo.tex", "See \\cite")
 my_doc = my_files:manuscript("foo.tex", "latex")
-help = my_doc:get_help(8)
+help = my_doc:describe(8)
 
 print(help.label, help.summary)
 --> \cite[subcite]{keys}	Refer to a bibliography item.
@@ -117,15 +117,44 @@ score.
 Class digestif.Cache
 ====================
 
-#### Cache()
+#### Cache(arg)
+
+Creates a new cache object.  The optional argument is a table of file
+paths and file contents, stored as with the `put` method.
 
 #### Cache:put(path, str)
 
+Stores the string `str` as the content of the file `path`.
+
 #### Cache:\_\_call(path)
+
+Calling a cache object as a function returns the stored value for
+`path`.  If no value has been stored, then the file is read from disk,
+if it exists, and its content is stored and returned.  If the file
+does not exist on disk, returns `nil`.
+
+Items stored with `put` are kept until overwritten or `forget` is
+called.  Items read from disk are stored as weak references and may be
+garbage collected immediately.  To avoid this, keep a reference to the
+second return value of this function (this is a token you shouldn't
+otherwise fiddle with).
 
 #### Cache:forget(path)
 
+Removes the stored value for `path`
+
 #### Cache:manuscript(path, format, root_path)
+
+Returns a manuscript object with source at `path` and TeX format
+`format`.  The manuscript belongs to a tree of manuscript objects
+representing the document to which it belongs.
+
+The optional `root_path`, if provided, specifies the root of the
+document.  If omitted, the root is inferred from TeXShop-style magic
+comment at the beginning of the file.
+
+This method uses memoization, so that it is efficient to make repeated
+calls to it.
 
 Module digestif.config
 ======================
