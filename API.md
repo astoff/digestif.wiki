@@ -67,9 +67,46 @@ print(help.label, help.summary)
 Class digestif.Manuscript
 =========================
 
+All position arguments are measured in bytes, starting from 1.
+
 #### Manuscript(arg)
 
+Creates a new `Manuscript` object. `arg` is a table with the following
+fields:
+
+- `filename`: path to the file
+- `format`: the TeX format (`"latex"`, `"plain"`, `"context"` or
+  `"texinfo"`)
+- `parent`: a parent manuscript (optional)
+- `files`: a function that takes a path as argument and returns a string
+
+If the files function returns two values, the manuscript will keep a
+reference to the second value.  This can be used to control garbage
+collection.
+
 #### Manuscript:complete(pos)
+
+Computes possible completions at document position `pos`.  The return
+value is a list of completion candidates, with the following
+additional fields:
+
+- `pos`: position where the match begins
+- `prefix`: the substring of the document source that matched
+- `kind`: one of `"command"`, `"environment"`, `"key"`, `"value"`,
+  `"label"`, `"bibitem"`
+
+Each completion item is a table with the following fields:
+
+- `text`: the completion text; may not start with `prefix`
+- `annotation`: a short string suitable for display next to the
+  candidate in a pop-up menu (optional)
+- `summary`: a short documentation string (optional)
+- `snippet`: a TextMate-style snippet (optional)
+
+The completion candidate list is already suitably sorted. Exact
+matches are sorted alphabetically or, where applicable, by order in
+the document.  Fuzzy matches, if enabled, come afterwards, sorted by
+score.
 
 #### Manuscript:describe(pos)
 
@@ -94,8 +131,26 @@ Module digestif.config
 ======================
 
 #### config.data\_dirs = {...}
+
+A list of directories where data files are searched for.
+
 #### config.extra\_snippets = {...}
+
+A table where keys are command names and values are snippet strings.
+These override the internally computed ones.
+
 #### config.fuzzy\_cite = true
+
+If true, enable fuzzy matching for citations.  Matches are done
+against the author, year and title.
+
 #### config.fuzzy\_ref = true
+
+If true, enable fuzzy matching for labels.  Matches are done against
+the text surrounding the label, starting at the command immediately
+preceding the `\label` command.
+
 #### config.info\_command = "info %q"
-#### config.provide\_snippets = false
+
+A command used to fetch info pages.  This is passed to format with the
+info node as argument.
