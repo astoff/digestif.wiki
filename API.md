@@ -114,6 +114,8 @@ score.
 
 #### Manuscript:find_definition(pos)
 
+#### Manuscript:outline()
+
 Class digestif.Cache
 ====================
 
