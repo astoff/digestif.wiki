@@ -139,7 +139,7 @@ Cross-references
 It is possible to copy an entry in one tags file to another location
 with a cross-reference marker, a string with the following format:
 ```
-$DIGESTIFDATA/<tags-file>/<entry>/<...>/<subentry>
+$ref:<tags-file>#/<entry>/<...>/<subentry>
 ```
 
 
